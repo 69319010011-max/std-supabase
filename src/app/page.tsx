@@ -66,12 +66,29 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (session) {
-      fetchStudents();
-    } else {
-      setStudents([]);
-    }
-  }, [session, fetchStudents]);
+    if (!session) return;
+
+    let active = true;
+    const load = async () => {
+      const { data, error: fetchError } = await supabase
+        .from('student')
+        .select('*')
+        .order('sid', { ascending: true });
+
+      if (!active) return;
+      if (fetchError) {
+        setError(fetchError.message);
+      } else {
+        setStudents(data ?? []);
+      }
+      setLoading(false);
+    };
+
+    void load();
+    return () => {
+      active = false;
+    };
+  }, [session]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,6 +108,7 @@ export default function Home() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
+    setStudents([]);
   };
 
   const openAddModal = () => {
