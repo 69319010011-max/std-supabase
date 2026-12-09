@@ -572,7 +572,7 @@ export default function Home() {
                   <div className="bg-[#1e3a8a] px-3 py-1.5 flex items-center gap-2">
                     <div className="h-7 w-7 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0 border border-amber-400">
                       <img
-                        src="/logo-rytc.png"
+                        src="logo-rytc.png"
                         alt="โลโก้วิทยาลัยเทคนิคระยอง"
                         className="h-full w-full object-contain"
                         onError={(e) => {
