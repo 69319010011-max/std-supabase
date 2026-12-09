@@ -252,87 +252,114 @@ export default function Home() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
-        <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-6 text-center">
-            <h1 className="text-xl font-bold text-slate-900">เข้าสู่ระบบ</h1>
-            <p className="text-xs text-slate-500 mt-1">
-              ระบบจัดการข้อมูลนักศึกษา (Student CRUD)
-            </p>
+      <div className="min-h-screen bg-slate-50 flex flex-col">
+        <div className="bg-[#1e3a8a] text-white shadow-sm">
+          <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
+            <img
+              src="logo-rytc.png"
+              alt="โลโก้วิทยาลัยเทคนิคระยอง"
+              className="h-10 w-10 rounded-full bg-white object-contain p-0.5 border border-amber-400"
+            />
+            <div>
+              <h1 className="text-base font-bold leading-tight">วิทยาลัยเทคนิคระยอง</h1>
+              <p className="text-xs text-blue-100">ระบบจัดการข้อมูลนักศึกษา (Student CRUD)</p>
+            </div>
           </div>
-          {loginError && (
-            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
-              {loginError}
+          <div className="h-1 bg-[#dc2626]" />
+        </div>
+        <div className="flex-1 flex items-center justify-center px-4">
+          <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-6 text-center">
+              <h2 className="text-xl font-bold text-[#1e3a8a]">เข้าสู่ระบบ</h2>
+              <p className="text-xs text-slate-500 mt-1">
+                กรุณาเข้าสู่ระบบเพื่อจัดการข้อมูลนักศึกษา
+              </p>
             </div>
-          )}
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                อีเมล
-              </label>
-              <input
-                type="email"
-                required
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="example@technicrayong.ac.th"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                รหัสผ่าน
-              </label>
-              <input
-                type="password"
-                required
-                value={loginPassword}
-                onChange={(e) => setLoginPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50 transition cursor-pointer"
-            >
-              {loggingIn ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
-            </button>
-          </form>
+            {loginError && (
+              <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+                {loginError}
+              </div>
+            )}
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  อีเมล
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  placeholder="example@technicrayong.ac.th"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-blue-200"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  รหัสผ่าน
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-blue-200"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="w-full rounded-lg bg-[#1e3a8a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition cursor-pointer"
+              >
+                {loggingIn ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">
-              ระบบจัดการข้อมูลนักศึกษา (Student CRUD)
-            </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              ผู้ใช้งาน: <span className="font-medium text-slate-700">{session.user.email}</span>
-            </p>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top College Banner */}
+      <div className="bg-[#1e3a8a] text-white shadow-sm">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="logo-rytc.png"
+              alt="โลโก้วิทยาลัยเทคนิคระยอง"
+              className="h-11 w-11 rounded-full bg-white object-contain p-0.5 border border-amber-400 shrink-0"
+            />
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold leading-tight">
+                วิทยาลัยเทคนิคระยอง — ระบบจัดการข้อมูลนักศึกษา
+              </h1>
+              <p className="text-xs text-blue-100 mt-0.5">
+                ผู้ใช้งาน: <span className="font-medium text-white">{session.user.email}</span>
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={openAddModal}
-              className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-[#dc2626] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-700 transition cursor-pointer"
             >
               + เพิ่มนักศึกษา
             </button>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg border border-blue-300/40 bg-blue-900/40 px-4 py-2 text-sm font-medium text-white hover:bg-blue-900/70 transition cursor-pointer"
             >
               ออกจากระบบ
             </button>
           </div>
         </div>
+        <div className="h-1.5 bg-[#dc2626]" />
+      </div>
+
+      <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
 
         {/* Search & Refresh */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
@@ -363,7 +390,7 @@ export default function Home() {
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead className="bg-slate-100 text-slate-600">
+              <thead className="bg-[#1e3a8a]/10 text-[#1e3a8a]">
                 <tr>
                   <th className="px-4 py-3 text-left font-semibold w-20">รหัส (sid)</th>
                   <th className="px-4 py-3 text-left font-semibold w-20">รูปภาพ</th>
@@ -530,7 +557,7 @@ export default function Home() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50 cursor-pointer"
+                  className="rounded-lg bg-[#1e3a8a] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
                 </button>
